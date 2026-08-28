@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ClassWave — Classroom playlists, screened and simple</title>
+<meta name="description" content="Students request songs. ClassWave screens them for the classroom. Teachers get the final say." />
+<meta name="theme-color" content="#7C3AED" />
+<base href="./" />
+
+<link rel="icon" type="image/png" sizes="512x512" href="./public/favicon-512.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="./public/favicon-192.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="./public/favicon-32.png" />
+<link rel="apple-touch-icon" href="./public/favicon-192.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./src/index.css" />
+
+<!--
+  ClassWave has no build step — this is a plain static site.
+  Open this folder with VS Code's "Live Server" extension (or any static
+  file server) and it runs as-is. See README.md for details.
+-->
+
+<!-- Set the theme before first paint, so there's no flash of the wrong theme. -->
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('classwave-theme')
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      document.documentElement.setAttribute('data-theme', theme)
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'light')
+    }
+  })()
+</script>
+
+<!-- Local, browser-safe runtime config (Supabase URL/anon key, music proxy URL).
+     Copy config.example.js to config.js and fill it in — see README.md. -->
+<script src="./config.js"></script>
+
+<!-- Import map: bare package names ("react", "react-router-dom", ...) resolve
+     to CDN builds. No npm install required. -->
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.3.1",
+    "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
+    "react-dom": "https://esm.sh/react-dom@18.3.1",
+    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+    "react-router-dom": "https://esm.sh/react-router-dom@6.26.2?deps=react@18.3.1,react-dom@18.3.1",
+    "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@2.45.4"
+  }
+}
+</script>
+
+<!-- Babel Standalone: transforms JSX in the browser at load time (see loader.js). -->
+<script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="module">
+  import { bootstrap } from './loader.js'
+  bootstrap('./src/main.jsx')
+</script>
+</body>
+</html>

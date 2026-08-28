@@ -1,0 +1,9 @@
+{
+  "name": "classwave",
+  "private": true,
+  "version": "0.2.0",
+  "description": "ClassWave — classroom playlists, screened and simple. No build step: open index.html with a static server (e.g. VS Code's Live Server extension) and it runs as-is.",
+  "scripts": {
+    "start": "echo \"No build step needed. Open this folder with VS Code's Live Server extension (or run: npx serve .) and open the page it gives you.\""
+  }
+}
